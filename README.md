@@ -1,30 +1,43 @@
-# NitroLiteBox
-Fast loading simple lightbox with zoom features
+# NitroShock Image Lightbox
 
-=== NitroLiteBox ===
+A fast, zero-dependency image lightbox for WordPress. Formerly NitroLiteBox.
 
-Contributors: nitrolitebox
+**Install it from WordPress.org:** https://wordpress.org/plugins/nitroshock-image-lightbox/
+(or search for "NitroShock Image Lightbox" under Plugins > Add New). Updates come from WordPress.org.
+
+This repository mirrors the released plugin. Version 1.2.0 was renamed from NitroLiteBox and lives in
+a new plugin folder, `nitroshock-image-lightbox`, so a site running NitroLiteBox 1.1.5 or older does
+not update to it automatically: install NitroShock Image Lightbox, then deactivate and delete
+NitroLiteBox. The `[nitrolitebox]` shortcode, the `data-nitrolitebox` and `data-nlb-*` attributes and
+the `NitroLiteBox` JavaScript API all keep working. Saved settings are not carried over; set them
+again under Settings.
+
+The WordPress.org readme follows.
+
+=== NitroShock Image Lightbox ===
+
+Contributors: nitroshock
 Tags: lightbox, gallery, images, fullscreen, scrolling lightbox
 Requires at least: 5.5
-Tested up to: 6.9
-Stable tag: 1.1.5
+Tested up to: 7.1
+Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A blazing-fast, zero-dependency scrolling lightbox for full-size images. Works with any WordPress theme or Oxygen Builder. No setup required.
+A fast, zero-dependency lightbox for full-size images. Works with any WordPress theme or Oxygen Builder. No setup required.
 
 == Description ==
 
-**NitroLiteBox** gives every linked image on your site an instant full-screen lightbox with no jQuery, no icon fonts and no external requests. Just two small files (CSS + JS), loaded only on pages that have a lightbox image.
+**NitroShock Image Lightbox** gives every linked image on your site an instant full-screen lightbox - no jQuery, no icon fonts, no external requests. Just one small deferred script and a little CSS, loaded only on pages that have a lightbox image.
 
-= Why NitroLiteBox? =
+= Why NitroShock Image Lightbox? =
 
 * **Zero dependencies** - pure vanilla JS, nothing extra to load.
-* **Loads only where needed** - the files are added only to pages whose content, blocks, shortcodes, widgets or Oxygen elements contain a lightbox image. A "Load on every page" setting covers anything else.
 * **Auto-detect** - wraps any `<a href="image.jpg"><img></a>` automatically, exactly as WordPress outputs them.
-* **Oxygen Builder ready** - fires a re-init hook after Oxygen's dynamic render.
-* **Scrolling gallery** - group images by `rel` or `data-nlb-group` and swipe/arrow through them.
+* **Oxygen Builder ready** - re-scans the page when Oxygen finishes its dynamic render.
+* **Scrolling gallery** - group images by CSS class, `rel`, or `data-nlb-group` and swipe/arrow through them.
+* **Pan & zoom** - scroll-wheel, double-click, pinch-to-zoom, drag-to-pan with pointer-anchored zooming.
 * **Keyboard + touch** - Arrow keys, Escape, and left/right swipe all work out of the box.
 * **Preloads** adjacent images in the background so navigation feels instant.
 * **GPU-only animations** - smooth 60 fps on mobile; respects `prefers-reduced-motion`.
@@ -57,60 +70,82 @@ NitroLiteBox.refresh();
 document.dispatchEvent(new CustomEvent('nlb:refresh'));
 ```
 
-The script only loads on pages that contain a lightbox image. If you call `NitroLiteBox.open()` on a page that has none, tick **Load on every page** in Settings, or force it in code:
-
-```php
-// Load NitroLiteBox on every front-end page.
-add_filter( 'nitrolitebox_force_load', '__return_true' );
-```
-
 == Installation ==
 
-1. Upload the `nitrolitebox` folder to `/wp-content/plugins/`.
+1. Upload the `nitroshock-image-lightbox` folder to `/wp-content/plugins/`.
 2. Activate through **Plugins → Installed Plugins**.
-3. That's it: linked images become lightboxes automatically.
+3. That's it - linked images become lightboxes automatically.
 
-For settings, visit **Settings → NitroLiteBox**.
+For settings, visit **Settings → NitroShock Lightbox**.
 
 == Frequently Asked Questions ==
 
 = Will it conflict with my theme's existing lightbox? =
 
-NitroLiteBox only activates on links it detects. If your theme ships its own lightbox and already handles those links, disable auto-detect in Settings and use `data-nitrolitebox` attributes or the shortcode on specific elements instead.
+NitroShock Image Lightbox only activates on links it detects. If your theme ships its own lightbox and already handles those links, disable auto-detect in Settings and use `data-nitrolitebox` attributes or the shortcode on specific elements instead.
 
 = Does it work with Oxygen Builder galleries? =
 
-Yes. When Oxygen is active the plugin fires an extra re-init after the page renders. Oxygen's gallery links already follow the standard `<a href="full.jpg"><img></a>` pattern, so NitroLiteBox picks them up automatically.
+Yes. The lightbox re-scans the page when Oxygen fires its `oxygen-done` event after a dynamic render. Oxygen's gallery links already follow the standard `<a href="full.jpg"><img></a>` pattern, so they are picked up automatically.
 
 = How do I group images into a scrolling gallery? =
 
-Add the same `rel` attribute (which WordPress does automatically for galleries) or `data-nlb-group="my-set"` attribute to each `<a>` tag. They'll be browsable as a set.
+Three ways: add a shared CSS class like `nlb-group-portfolio` (new in 1.1), use `data-nlb-group="my-set"`, or let WordPress add the `rel` attribute automatically for gallery blocks.
 
 = Can I open the lightbox with JavaScript? =
 
-Yes: `NitroLiteBox.open('https://example.com/image.jpg')` or pass an array of objects with `src` and `caption` keys. On pages without a lightbox image, enable **Load on every page** first (see Developer API).
-
-= Why doesn't the lightbox load on a page? =
-
-It loads when the page's content, blocks, shortcodes, widgets or Oxygen elements contain an image link. An image link hard-coded in a theme template is outside those, so tick **Load on every page** in Settings.
+Yes: `NitroLiteBox.open('https://example.com/image.jpg')` or pass an array of objects with `src` and `caption` keys.
 
 == Screenshots ==
 
 1. Lightbox open on a single image with caption and close button.
 2. Gallery browsing with image counter and arrow navigation.
-3. Settings page under Settings → NitroLiteBox.
+3. Settings page under Settings → NitroShock Lightbox.
 
 == Changelog ==
 
-= 1.1.5 =
-* Lightbox files load only on pages that contain a lightbox image, instead of on every page.
-* New "Load on every page" setting and `nitrolitebox_force_load` filter.
-* Saved settings now apply on the front end.
-* Fixed the caption showing as a thin column while a large image loads.
+= 1.2.0 =
+* Renamed to NitroShock Image Lightbox.
+* Prepared for the WordPress.org plugin directory. Updates now come from WordPress.org; the built-in update checker is removed.
+* Styles and scripts are now loaded only through the WordPress enqueue functions. The lightbox script is deferred and its small stylesheet is printed inline, so neither blocks rendering. The settings page styles load from their own stylesheet on that page only.
+* Settings are stored under a new option name, nitrolitebox_settings.
+* Internal PHP function names now use the full nitrolitebox_ prefix and constants use NITROLITEBOX_.
+* Settings page text is translatable.
 
-Full history in [readme.txt](readme.txt).
+= 1.1.5 =
+* The lightbox files now load only on pages that contain a lightbox image (in post content, blocks, shortcodes, widgets, or Oxygen elements) instead of on every page.
+* New "Load on every page" setting restores the old behaviour for image links placed outside those areas, such as hard-coded in a theme template. Setting Extra selectors also loads it everywhere. Developers can use the nitrolitebox_force_load filter.
+* Saved settings now apply on the front end. Previously the settings page stored them but the lightbox always used the defaults.
+* Fixed the caption showing as a thin wrapped column beside the image while a large image was still loading. The caption now stays hidden until the image has loaded.
+
+= 1.1.4 =
+* Replaced typographic dashes with plain hyphens across the plugin output.
+
+= 1.1.3 =
+* Corrected the Oxygen Builder re-init comment in the plugin output.
+
+= 1.1.2 =
+* Escaping and translator-comment fixes found with Plugin Check.
+* Fixed the "Visit Plugin Site" link in the NitroShock footer card pointing to the wrong plugin when several NitroShock plugins are active.
+
+= 1.1.0 =
+* Added full pan & zoom -- scroll-wheel, double-click, pinch-to-zoom, drag-to-pan.
+* Added class-based gallery grouping -- any shared `nlb-group-*` class auto-groups images.
+* Added zoom toggle button (magnifier icon, top-right of lightbox).
+* Added keyboard shortcuts: +/- zoom, 0 reset zoom.
+* Esc now resets zoom first before closing.
+* Navigation arrows dim and disable while zoomed.
+* Added `NitroLiteBox.setZoom()` and `NitroLiteBox.resetZoom()` to the JS API.
+* Settings: added Zoom enable/disable, Max zoom level, Group class prefix fields.
+* PHP: added `zoom`, `zoomMax`, `zoomStep`, `groupClassPrefix` to options.
+
+= 1.0.0 =
+* Initial release.
 
 == Upgrade Notice ==
 
-= 1.1.5 =
-If you call `NitroLiteBox.open()` from your own code on pages without lightbox images, enable "Load on every page" after updating.
+= 1.1.0 =
+Adds pan & zoom, class-based gallery grouping, zoom button, and keyboard zoom shortcuts.
+
+= 1.0.0 =
+Initial release.

@@ -1,6 +1,6 @@
 /**
- * NitroLiteBox -- zero-dependency lightbox
- * Version: 1.1.0
+ * NitroShock Image Lightbox -- zero-dependency lightbox
+ * Version: 1.2.0
  *
  * New in 1.1:
  *  - Pan & zoom: scroll-wheel, double-click, pinch-to-zoom, drag-to-pan
@@ -26,7 +26,7 @@
     zoomStep:         0.4,           // scroll-wheel step
     groupClassPrefix: 'nlb-group-',  // class prefix for auto-grouping
     counterPos:       'top',
-  }, window.nlbConfig || {});
+  }, window.nitroliteboxConfig || {});
 
   /* -- Regex ---------------------------------------------------------------- */
   const IMG_RE = /\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?)(\?.*)?$/i;
@@ -587,4 +587,7 @@
   }
 
   document.addEventListener('nlb:refresh', () => NitroLiteBox.refresh());
+
+  // Oxygen Builder: re-scan after its dynamic render finishes.
+  document.addEventListener('oxygen-done', () => NitroLiteBox.refresh());
 })();
